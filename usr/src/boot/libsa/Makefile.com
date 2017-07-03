@@ -12,6 +12,7 @@
 #
 # Copyright 2016 Toomas Soome <tsoome@me.com>
 # Copyright 2019 Joyent, Inc.
+# Copyright 2019 Chris Fraire <cfraire@me.com>
 #
 
 include $(SRC)/boot/Makefile.inc
@@ -28,6 +29,7 @@ CPPFLAGS +=	-I$(SRC)/uts/common
 # 64-bit smatch false positive :/
 SMOFF += uninitialized
 
+CLOBBERFILES +=	machine x86
 machine:
 	$(RM) machine
 	$(SYMLINK) $(BOOTSRC)/sys/$(MACHINE)/include machine
@@ -57,6 +59,8 @@ pics/%.o objs/%.o:	$(LZ4)/%.c
 pics/%.o objs/%.o:	$(SRC)/common/util/%.c
 	$(COMPILE.c) -o $@ $<
 
-clean: clobber
-clobber:
-	$(RM) $(CLEANFILES) machine x86
+clean:
+	$(RM) $(CLEANFILES)
+
+clobber: clean
+	$(RM) $(CLOBBERFILES)
