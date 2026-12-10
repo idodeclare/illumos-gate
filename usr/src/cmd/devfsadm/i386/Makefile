@@ -28,3 +28,5 @@ LINK_OBJS_i386 = \
 
 include ../Makefile.com
 
+.DONE:
+	@$(MAKE_GITIGNORE) $(CMDCLOBBEREES) $(OBJS)

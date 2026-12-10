@@ -95,3 +95,6 @@ $(CPAYLOADS:%=payload_%): payload_utils.o
 
 # Pull in the shared exception handling utilities
 payload_rep_instrs: payload_utils.o
+
+.DONE:
+	@$(MAKE_GITIGNORE) $(CLEANFILES) $(CLOBBERFILES)
