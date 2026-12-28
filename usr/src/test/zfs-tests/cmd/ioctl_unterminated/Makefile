@@ -16,3 +16,6 @@ include ../Makefile.subdirs
 
 CPPFLAGS += -I$(SRC)/uts/common/fs/zfs
 LDLIBS += -lzfs_core
+
+.DONE:
+	@$(MAKE_GITIGNORE) $(OBJS) $(PROG)
